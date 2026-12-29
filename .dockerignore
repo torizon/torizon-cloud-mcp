@@ -1,0 +1,10 @@
+node_modules
+dist
+test
+.git
+.vscode
+*.log
+.env
+*Creds*.json
+credentials*.zip
+certs

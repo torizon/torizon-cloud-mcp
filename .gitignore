@@ -1,0 +1,10 @@
+node_modules
+dist
+*.log
+.env
+.DS_Store
+# Torizon Cloud API clients and device credentials
+*Creds*.json
+credentials*.zip
+# TLS certificates and private key
+certs
