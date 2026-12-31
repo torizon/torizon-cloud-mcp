@@ -22,6 +22,11 @@ test('names are unique and valid, descriptions and schemas are complete', () => 
     }
 });
 
+test('descriptions fit in 400 bytes: kochlos cuts the rest', () => {
+    const long = tools.filter(t => Buffer.byteLength(t.description) > 400).map(t => t.tool);
+    assert.deepEqual(long, [], 'write a shorter `description` in src/operations.ts');
+});
+
 test('operations that are not plain reads are never marked as read', () => {
     const reads = tools.filter(t => t.access === 'read' && t.method !== 'GET').map(t => t.tool);
     assert.deepEqual(reads, ['get_fleet_metric_outliers', 'get_fleet_metrics_report']);

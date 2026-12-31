@@ -102,7 +102,8 @@ function describe(spec: Map<string, SpecOperation>, source: SpecOperation, opera
         const id = spec.get(key)?.operationId;
         if (id) toolByOperationId.set(id, tool);
     }
-    return [source.summary, source.description, operation.note]
+    const texts = operation.description ? [operation.description] : [source.summary, source.description];
+    return [...texts, operation.note]
         .map(text => text?.trim())
         .filter(Boolean)
         .join('\n\n')

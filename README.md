@@ -63,7 +63,7 @@ npm run update-spec  # download the current OpenAPI spec
 ```
 
 Parameters and descriptions come from the vendored spec in `openapi/`. `src/operations.ts` gives each operation its tool
-name and access level. After `update-spec`, `npm test` fails until every new operation is listed there.
+name and access level, and a shorter description where the spec's is over 400 bytes (kochlos cuts the rest). After `update-spec`, `npm test` fails until every new operation is listed there.
 
 ## License
 
